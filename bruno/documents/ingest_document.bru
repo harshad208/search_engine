@@ -1,0 +1,40 @@
+meta {
+  name: Ingest Document
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/documents
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Introduction to Information Retrieval",
+    "content": "Information retrieval is the process of obtaining relevant resources from a collection. Search engines use inverted indexes to map terms to documents efficiently. BM25 is a ranking function used to estimate relevance of documents to a search query."
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("response has id", function() {
+    expect(res.body.id).to.be.a("number");
+  });
+
+  test("response has title", function() {
+    expect(res.body.title).to.be.a("string");
+  });
+
+  test("response has length", function() {
+    expect(res.body.length).to.be.a("number");
+  });
+}

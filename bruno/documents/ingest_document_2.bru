@@ -1,0 +1,32 @@
+meta {
+  name: Ingest Document 2
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/documents
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "BM25 Ranking Algorithm",
+    "content": "BM25 stands for Best Match 25. It is a bag of words retrieval function that ranks documents based on query terms. BM25 improves upon TF-IDF by applying length normalization and term frequency saturation."
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("response has id", function() {
+    expect(res.body.id).to.be.a("number");
+  });
+}

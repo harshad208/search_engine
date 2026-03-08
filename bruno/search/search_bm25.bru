@@ -1,0 +1,32 @@
+meta {
+  name: Search BM25 Ranking
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}{{api_prefix}}/search?q=BM25+ranking&top_k=5
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("response has query field", function() {
+    expect(res.body.query).to.equal("BM25 ranking");
+  });
+
+  test("results is an array", function() {
+    expect(res.body.results).to.be.an("array");
+  });
+
+  test("first result has score", function() {
+    expect(res.body.results[0].score).to.be.a("number");
+  });
+}

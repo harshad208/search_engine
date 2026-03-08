@@ -1,0 +1,19 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# environment
+.env
+
+# database
+*.db
+*.sqlite
+
+# uv
+.python-version
+
+# os
+.DS_Store

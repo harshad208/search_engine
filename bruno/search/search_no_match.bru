@@ -1,0 +1,20 @@
+meta {
+  name: Search No Match
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}{{api_prefix}}/search?q=kubernetes&top_k=5
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("results is empty", function() {
+    expect(res.body.results).to.be.an("array").that.is.empty;
+  });
+}
